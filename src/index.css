@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* dark: follows data-theme on <html>, not the device */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --color-brand-300: #6ee7b7; /* text on dark backgrounds */
+  --color-brand-600: #059669;
+  --color-brand-700: #047857; /* white text from here down */
+  --color-brand-800: #065f46;
+  --font-display: "Poppins", sans-serif;
+}
+
+/* one clear focus ring on everything you can Tab to */
+@layer base {
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-700
+      dark:outline-brand-300;
+  }
+  header :focus-visible {
+    @apply outline-white;   /* on the green header */
+  }
+}

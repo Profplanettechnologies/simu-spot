@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# any address with no file gets the app's page, status 200
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
