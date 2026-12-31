@@ -41,6 +41,7 @@ export function Header() {
       <p>Phone accessories, Luthuli Avenue</p>
       <nav aria-label="Main" className="mt-3 flex gap-4">
         <NavLink to="/" className={tabClass}>Shop</NavLink>
+        <NavLink to="/wishlist" className={tabClass}>Wishlist</NavLink>
         <NavLink to="/basket" className={tabClass}>
           Basket{' '}
           <span ref={countRef} className="inline-block">({count})</span>
