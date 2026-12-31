@@ -1,4 +1,4 @@
-import type { Order, OrderRequest, Product } from '../types';
+import type { Order, OrderRequest, Product, Review } from '../types';
 
 // a failed answer becomes an Error with the API's own message
 async function readJson<T>(response: Response): Promise<T> {
@@ -28,4 +28,11 @@ export async function placeOrder(request: OrderRequest) {
     body: JSON.stringify(request),
   });
   return readJson<Order>(response);
+}
+
+export async function getReviews(
+  productId: number, signal: AbortSignal) {
+  const response =
+    await fetch(`/api/products/${productId}/reviews`, { signal });
+  return readJson<Review[]>(response);
 }

@@ -1,5 +1,6 @@
 import { delay, http, HttpResponse } from 'msw';
 import { checkoutSchema } from '../schemas/checkout';
+import { REVIEWS } from './reviews';
 import type { Order, OrderRequest, Product } from '../types';
 
 // the pretend server's shelf, filled from products.json once
@@ -32,6 +33,14 @@ export const handlers = [
         { error: 'No such product.' }, { status: 404 });
     }
     return HttpResponse.json(product);
+  }),
+
+  http.get('/api/products/:id/reviews', async ({ params }) => {
+    await delay(300);
+    const reviews = REVIEWS
+      .filter((r) => r.productId === Number(params.id))
+      .sort((a, b) => b.date.localeCompare(a.date));
+    return HttpResponse.json(reviews);
   }),
 
   http.post('/api/orders', async ({ request }) => {

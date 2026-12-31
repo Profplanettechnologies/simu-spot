@@ -26,3 +26,13 @@ export type Order = {
 };
 
 export type OrderRequest = { customer: Checkout; lines: BasketLine[] };
+
+// date is ISO text, such as '2026-10-18'
+export type Review = {
+  id: number;
+  productId: number;
+  author: string;
+  stars: number;          // 1 to 5
+  text: string;
+  date: string;
+};
