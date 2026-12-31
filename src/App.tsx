@@ -5,6 +5,7 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProductPage } from './pages/ProductPage';
 import { ShopPage } from './pages/ShopPage';
+import { WishlistPage } from './pages/WishlistPage';
 import { TypingDrill } from './practice/TypingDrill';
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route path="basket" element={
           <BasketPanel onCheckout={() => navigate('/checkout')} />
         } />
+        <Route path="wishlist" element={<WishlistPage />} />
         <Route path="checkout" element={<CheckoutPage />} />
         <Route path="practice" element={<TypingDrill />} />
         <Route path="*" element={<NotFoundPage />} />
